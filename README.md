@@ -242,7 +242,7 @@ GitHub: https://github.com/Godiva-bit
 
 ## License
 
-This project is distributed under the GNU General Public License, version 2 or later.
+This project is distributed under the GNU General Public License v3.0 (GPL-3.0).
 
 ## Version
 
