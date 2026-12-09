@@ -195,6 +195,8 @@ Testing across these states demonstrates the plugin's ability to accommodate dif
 
 The standalone architecture preserves the core functionality of Version 1 while eliminating the dependency on the external Processing Initialization Tool.
 
+Version 2 was tested and validated on macOS using QGIS 4.2. Although Version 1 was tested on both macOS and Windows, Windows compatibility testing for Version 2 remains a future validation task.
+
 
 ## Limitations
 
