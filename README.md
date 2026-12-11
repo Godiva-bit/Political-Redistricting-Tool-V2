@@ -86,6 +86,55 @@ The Census Blocks must already contain their original district assignments befor
 
 Do not extract the ZIP file when installing through the QGIS Plugin Manager.
 
+## Known Installation Issue and Troubleshooting
+
+The plugin has been successfully tested on both macOS and Windows using QGIS 4.2.
+
+ZIP files created on macOS may contain an additional `__MACOSX` folder that stores system-generated metadata. This folder may not always be visible when opening or extracting the ZIP file.
+
+During installation, QGIS may incorrectly attempt to recognize this folder as a plugin, resulting in errors such as:
+
+- ModuleNotFoundError
+- Metadata not found
+- Couldn't load plugin
+
+Users experiencing installation issues on either macOS or Windows may use one of the following solutions.
+
+### Option 1: Remove the Additional Metadata Folder
+
+1. Open the downloaded ZIP file.
+2. Locate and delete the `__MACOSX` folder, if present.
+3. Retain the `redistricting_editor_2` folder and all its contents.
+4. Remove the unsuccessful plugin installation from QGIS, if necessary.
+5. Reinstall the corrected ZIP file through the QGIS Plugin Manager.
+
+If your ZIP utility supports deleting folders directly, there is no need to extract or recompress the ZIP file.
+
+### Option 2: Manual Plugin Installation
+
+If installation through the QGIS Plugin Manager is unsuccessful, the plugin can be installed manually.
+
+1. Extract the downloaded ZIP file.
+2. Open QGIS.
+3. Navigate to Settings > User Profiles > Open Active Profile Folder.
+4. Locate the `python` folder and open the `plugins` folder.
+5. Close QGIS.
+6. Copy the entire `redistricting_editor_2` folder into the `plugins` directory.
+7. Restart QGIS.
+8. Navigate to Plugins > Manage and Install Plugins > Installed.
+9. Locate and enable Redistricting Editor 2.
+
+Ensure that the plugin folder directly contains the `metadata.txt`, `__init__.py`, and other required plugin files.
+
+Do not copy the `__MACOSX` folder into the QGIS plugins directory.
+
+Both installation methods are applicable to macOS and Windows.
+
+No modifications to the Python source code or metadata file are required to resolve the ZIP packaging issue.
+
+If the original ZIP file installs successfully, these additional steps are not necessary.
+
+
 ## How to Use
 
 1. Load the Existing Districts, Census Block Groups, and Census Blocks layers into QGIS.
@@ -193,9 +242,11 @@ Version 2 has been successfully tested using congressional redistricting dataset
 
 Testing across these states demonstrates the plugin's ability to accommodate different geographic datasets, district configurations, population distributions, and demographic attributes without requiring state-specific code modifications.
 
-The standalone architecture preserves the core functionality of Version 1 while eliminating the dependency on the external Processing Initialization Tool.
+The plugin has been successfully tested on both macOS and Windows using QGIS 4.2, demonstrating cross-platform compatibility.
 
-Version 2 was tested and validated on macOS using QGIS 4.2. Although Version 1 was tested on both macOS and Windows, Windows compatibility testing for Version 2 remains a future validation task.
+In addition to Census Block-level redistricting, the plugin has been successfully tested using Iowa's 99 counties as geographic editing units. County-level editing significantly improves processing speed while supporting Iowa's congressional redistricting requirement to preserve whole counties.
+
+The standalone architecture preserves the core functionality of Version 1 while eliminating the dependency on the external Processing Initialization Tool.
 
 
 ## Limitations
